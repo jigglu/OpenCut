@@ -42,6 +42,10 @@ proto use    # installs the tools pinned in .prototools
 ```
 
 ```sh
+bun install  # install dependencies for all apps
+```
+
+```sh
 moon run web:dev       # localhost:5173
 moon run api:dev       # localhost:8787
 moon run desktop:dev   # see apps/desktop/README.md
