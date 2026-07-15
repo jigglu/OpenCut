@@ -31,7 +31,7 @@ impl Render for Root {
 fn main() {
     Application::new().run(|cx: &mut App| {
         let bounds = Bounds::centered(None, size(px(960.), px(600.)), cx);
-        cx.open_window(
+        if let Err(e) = cx.open_window(
             WindowOptions {
                 titlebar: Some(TitlebarOptions {
                     title: Some(SharedString::from("OpenCut")),
@@ -45,7 +45,9 @@ fn main() {
                     status: "desktop shell scaffold".into(),
                 })
             },
-        )
-        .expect("failed to open the main window");
+        ) {
+            eprintln!("error: failed to open the main window: {e}");
+            std::process::exit(1);
+        }
     });
 }
