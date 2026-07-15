@@ -4,3 +4,6 @@ $schema: 'https://moonrepo.dev/schemas/workspace.json'
 # When shared crates land under crates/, add a 'crates/*' glob here.
 projects:
   - 'apps/*'
+
+vcs:
+  defaultBranch: 'main'
